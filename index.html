@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>电商数据可视化分析平台</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>电商数据可视化分析平台</h1>
+            <p class="subtitle">十种图表类型全面展示电商数据洞察</p>
+        </header>
+        
+        <!-- 数据输入面板 -->
+        <div class="data-input-panel">
+            <h3>数据输入</h3>
+            <div class="input-controls">
+                <div class="input-group">
+                    <label for="excel-file">导入Excel文件:</label>
+                    <input type="file" id="excel-file" accept=".xlsx, .xls">
+                    <button id="import-excel" class="import-btn">导入数据</button>
+                </div>
+                <div class="input-group">
+                    <label for="chart-type-select">选择图表类型:</label>
+                    <select id="chart-type-select">
+                        <option value="bar">柱状图</option>
+                        <option value="horizontal">水平柱状图</option>
+                        <option value="line">折线图</option>
+                        <option value="pie">饼图</option>
+                        <option value="histogram">直方图</option>
+                        <option value="area">面积图</option>
+                        <option value="bubble">气泡图</option>
+                        <option value="radar">雷达图</option>
+                        <option value="errorbar">误差棒图</option>
+                        <option value="box">箱线图</option>
+                    </select>
+                </div>
+                <button id="custom-data-btn" class="custom-data-btn">自定义数据</button>
+            </div>
+        </div>
+
+        <!-- 自定义数据输入模态框 -->
+        <div id="custom-data-modal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h3>自定义数据输入</h3>
+                <div class="modal-body">
+                    <div class="data-input-section">
+                        <h4>当前图表数据</h4>
+                        <textarea id="data-json" rows="10" cols="50"></textarea>
+                    </div>
+                    <div class="data-example">
+                        <h4>数据格式示例:</h4>
+                        <pre id="data-example"></pre>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button id="apply-data" class="apply-btn">应用数据</button>
+                    <button id="reset-data" class="reset-btn">重置数据</button>
+                </div>
+            </div>
+        </div>
+        
+        <nav class="chart-nav">
+            <div class="nav-container">
+                <button class="nav-btn active" data-chart="bar">柱状图</button>
+                <button class="nav-btn" data-chart="horizontal">水平柱状图</button>
+                <button class="nav-btn" data-chart="line">折线图</button>
+                <button class="nav-btn" data-chart="pie">饼图</button>
+                <button class="nav-btn" data-chart="histogram">直方图</button>
+                <button class="nav-btn" data-chart="area">面积图</button>
+                <button class="nav-btn" data-chart="bubble">气泡图</button>
+                <button class="nav-btn" data-chart="radar">雷达图</button>
+                <button class="nav-btn" data-chart="errorbar">误差棒图</button>
+                <button class="nav-btn" data-chart="box">箱线图</button>
+            </div>
+        </nav>
+        
+        <main class="main-content">
+            <div class="chart-section">
+                <h2 class="chart-title" id="current-chart-title">月度销售额柱状图</h2>
+                <div class="chart-description" id="chart-description">
+                    展示各产品类别的月度销售额对比，食品生鲜类表现最为突出。
+                </div>
+                <div id="chart" class="chart"></div>
+            </div>
+            
+            <div class="data-panel">
+                <h3 class="panel-title">数据洞察</h3>
+                <div class="insights-grid" id="insights-content">
+                    <!-- 动态生成的数据洞察内容 -->
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>数据来源：电商平台销售报告 | 可视化工具：Plotly.js | 更新时间：2024年</p>
+        </footer>
+    </div>
+
+    <script src="data_visualization.js"></script>
+</body>
+</html>
